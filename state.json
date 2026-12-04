@@ -606,12 +606,6 @@
       "notified_at": "2026-11-19T21:50:20.882972+00:00",
       "value": "4,49 €"
     },
-    "upcoming_72bd05148adb4e2cacb8b2efaa4c0297": {
-      "title": "Strange Antiquities",
-      "url": "https://store.epicgames.com/fr/p/strange-antiquities-e37660",
-      "notified_at": "2026-11-26T15:01:42.455126+00:00",
-      "value": "16,19 €"
-    },
     "0623017cf9f341efbe07557f46beb4e8": {
       "title": "Firestone – Idle Clicker Online RPG",
       "url": "https://store.epicgames.com/fr/p/firestone-online-idle-rpg-bfd04b",
@@ -635,7 +629,25 @@
       "url": "https://store.epicgames.com/fr/p/firestone-online-idle-rpg-ios-b0619c",
       "notified_at": "2026-11-26T23:45:58.752713+00:00",
       "value": ""
+    },
+    "72bd05148adb4e2cacb8b2efaa4c0297": {
+      "title": "Strange Antiquities",
+      "url": "https://store.epicgames.com/fr/p/strange-antiquities-e37660",
+      "notified_at": "2026-12-04T08:20:08.854380+00:00",
+      "value": "16,19 €"
+    },
+    "upcoming_641526672f1141f68b0c0d2ae293e523": {
+      "title": "Mystery Game 1 - Holiday Sale 2026",
+      "url": "https://store.epicgames.com/fr/p/[]",
+      "notified_at": "2026-12-04T08:20:08.854438+00:00",
+      "value": null
+    },
+    "mobile_hidden-around-the-world": {
+      "title": "Hidden around the World",
+      "url": "https://store.epicgames.com/fr/p/hidden-around-the-world-ios-4d0b8c",
+      "notified_at": "2026-12-04T08:20:10.688183+00:00",
+      "value": "2,69 €"
     }
   },
-  "updated_at": "2026-11-26T23:45:59.626860+00:00"
+  "updated_at": "2026-12-04T08:20:11.506468+00:00"
 }
