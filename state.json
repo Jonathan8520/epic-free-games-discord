@@ -636,12 +636,6 @@
       "notified_at": "2026-12-04T08:20:08.854380+00:00",
       "value": "16,19 €"
     },
-    "upcoming_641526672f1141f68b0c0d2ae293e523": {
-      "title": "Mystery Game 1 - Holiday Sale 2026",
-      "url": "https://store.epicgames.com/fr/p/[]",
-      "notified_at": "2026-12-04T08:20:08.854438+00:00",
-      "value": null
-    },
     "mobile_hidden-around-the-world": {
       "title": "Hidden around the World",
       "url": "https://store.epicgames.com/fr/p/hidden-around-the-world-ios-4d0b8c",
@@ -671,7 +665,25 @@
       "url": "https://store.epicgames.com/fr/p/wondering-heart-411758",
       "notified_at": "2026-12-10T02:53:18.319010+00:00",
       "value": "4,49 €"
+    },
+    "641526672f1141f68b0c0d2ae293e523": {
+      "title": "Skull and Bones Deluxe Edition",
+      "url": "https://store.epicgames.com/fr/p/skull-and-bones--deluxe-edition",
+      "notified_at": "2026-12-10T17:58:46.709364+00:00",
+      "value": null
+    },
+    "upcoming_b5d4165634b946f2a40e5162a7b6288f": {
+      "title": "Mystery Game 2 - Holiday Sale 2026",
+      "url": "https://store.epicgames.com/fr/p/[]",
+      "notified_at": "2026-12-10T17:58:46.709442+00:00",
+      "value": null
+    },
+    "mobile_horn": {
+      "title": "Horn",
+      "url": "https://store.epicgames.com/fr/p/horn-ios-30b5a4",
+      "notified_at": "2026-12-10T17:58:49.413598+00:00",
+      "value": ""
     }
   },
-  "updated_at": "2026-12-10T02:53:21.767513+00:00"
+  "updated_at": "2026-12-10T17:58:50.646647+00:00"
 }
