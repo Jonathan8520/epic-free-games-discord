@@ -672,12 +672,6 @@
       "notified_at": "2026-12-10T17:58:46.709364+00:00",
       "value": null
     },
-    "upcoming_b5d4165634b946f2a40e5162a7b6288f": {
-      "title": "Mystery Game 2 - Holiday Sale 2026",
-      "url": "https://store.epicgames.com/fr/p/[]",
-      "notified_at": "2026-12-10T17:58:46.709442+00:00",
-      "value": null
-    },
     "mobile_horn": {
       "title": "Horn",
       "url": "https://store.epicgames.com/fr/p/horn-ios-30b5a4",
@@ -695,7 +689,31 @@
       "url": "https://store.epicgames.com/fr/p/courier-of-the-dead-a4dcd9",
       "notified_at": "2026-12-16T03:39:53.348203+00:00",
       "value": "6,29 €"
+    },
+    "b5d4165634b946f2a40e5162a7b6288f": {
+      "title": "My Time at Sandrock",
+      "url": "https://store.epicgames.com/fr/p/my-time-at-sandrock",
+      "notified_at": "2026-12-17T16:05:39.823064+00:00",
+      "value": null
+    },
+    "upcoming_7b086ec5e2da42aa95a0197c4bea79e2": {
+      "title": "Mystery Game 3 - Holiday Sale 2026",
+      "url": "https://store.epicgames.com/fr/p/[]",
+      "notified_at": "2026-12-17T16:05:39.823150+00:00",
+      "value": null
+    },
+    "da0350cd38894a3f85056c532a06ea2a": {
+      "title": "My Time at Sandrock",
+      "url": "https://store.epicgames.com/fr/p/my-time-at-sandrock--love-chronicles",
+      "notified_at": "2026-12-17T16:05:39.823308+00:00",
+      "value": "34,99 €"
+    },
+    "mobile_the-dark-meadow": {
+      "title": "The Dark Meadow",
+      "url": "https://store.epicgames.com/fr/p/the-dark-meadow-ios-ec424d",
+      "notified_at": "2026-12-17T16:05:42.465387+00:00",
+      "value": ""
     }
   },
-  "updated_at": "2026-12-16T03:39:55.292238+00:00"
+  "updated_at": "2026-12-17T16:05:43.974326+00:00"
 }
