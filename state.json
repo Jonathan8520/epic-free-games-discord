@@ -696,12 +696,6 @@
       "notified_at": "2026-12-17T16:05:39.823064+00:00",
       "value": null
     },
-    "upcoming_7b086ec5e2da42aa95a0197c4bea79e2": {
-      "title": "Mystery Game 3 - Holiday Sale 2026",
-      "url": "https://store.epicgames.com/fr/p/[]",
-      "notified_at": "2026-12-17T16:05:39.823150+00:00",
-      "value": null
-    },
     "da0350cd38894a3f85056c532a06ea2a": {
       "title": "My Time at Sandrock",
       "url": "https://store.epicgames.com/fr/p/my-time-at-sandrock--love-chronicles",
@@ -713,7 +707,25 @@
       "url": "https://store.epicgames.com/fr/p/the-dark-meadow-ios-ec424d",
       "notified_at": "2026-12-17T16:05:42.465387+00:00",
       "value": ""
+    },
+    "7b086ec5e2da42aa95a0197c4bea79e2": {
+      "title": "PlateUp!",
+      "url": "https://store.epicgames.com/fr/p/plateup-a99631",
+      "notified_at": "2026-12-18T16:51:38.159516+00:00",
+      "value": null
+    },
+    "upcoming_72467132b3e742c79481a79eaf6c9acc": {
+      "title": "Mystery Game 4 - Holiday Sale 2026",
+      "url": "https://store.epicgames.com/fr/p/[]",
+      "notified_at": "2026-12-18T16:51:38.159633+00:00",
+      "value": null
+    },
+    "436bd24946b34e9792449f1d41989454": {
+      "title": "PlateUp!",
+      "url": "https://store.epicgames.com/fr/p/plateup-a99631",
+      "notified_at": "2026-12-18T16:51:38.159771+00:00",
+      "value": "17,99 €"
     }
   },
-  "updated_at": "2026-12-17T16:05:43.974326+00:00"
+  "updated_at": "2026-12-18T17:07:09.827335+00:00"
 }
