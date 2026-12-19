@@ -714,18 +714,30 @@
       "notified_at": "2026-12-18T16:51:38.159516+00:00",
       "value": null
     },
-    "upcoming_72467132b3e742c79481a79eaf6c9acc": {
-      "title": "Mystery Game 4 - Holiday Sale 2026",
-      "url": "https://store.epicgames.com/fr/p/[]",
-      "notified_at": "2026-12-18T16:51:38.159633+00:00",
-      "value": null
-    },
     "436bd24946b34e9792449f1d41989454": {
       "title": "PlateUp!",
       "url": "https://store.epicgames.com/fr/p/plateup-a99631",
       "notified_at": "2026-12-18T16:51:38.159771+00:00",
       "value": "17,99 €"
+    },
+    "72467132b3e742c79481a79eaf6c9acc": {
+      "title": "1000xRESIST",
+      "url": "https://store.epicgames.com/fr/p/1000xresist-fd0537",
+      "notified_at": "2026-12-19T16:00:21.219193+00:00",
+      "value": null
+    },
+    "upcoming_81a75596086e4f83892d91474be74590": {
+      "title": "Mystery Game 5 - Holiday Sale 2026",
+      "url": "https://store.epicgames.com/fr/p/[]",
+      "notified_at": "2026-12-19T16:00:21.219277+00:00",
+      "value": null
+    },
+    "7e5927030b74451b8ef66a999e34da38": {
+      "title": "1000xRESIST",
+      "url": "https://store.epicgames.com/fr/p/1000xresist-fd0537",
+      "notified_at": "2026-12-19T16:00:21.219348+00:00",
+      "value": "17,99 €"
     }
   },
-  "updated_at": "2026-12-18T17:07:09.827335+00:00"
+  "updated_at": "2026-12-19T16:15:56.156798+00:00"
 }
