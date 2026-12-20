@@ -726,18 +726,30 @@
       "notified_at": "2026-12-19T16:00:21.219193+00:00",
       "value": null
     },
-    "upcoming_81a75596086e4f83892d91474be74590": {
-      "title": "Mystery Game 5 - Holiday Sale 2026",
-      "url": "https://store.epicgames.com/fr/p/[]",
-      "notified_at": "2026-12-19T16:00:21.219277+00:00",
-      "value": null
-    },
     "7e5927030b74451b8ef66a999e34da38": {
       "title": "1000xRESIST",
       "url": "https://store.epicgames.com/fr/p/1000xresist-fd0537",
       "notified_at": "2026-12-19T16:00:21.219348+00:00",
       "value": "17,99 €"
+    },
+    "81a75596086e4f83892d91474be74590": {
+      "title": "Graveyard Keeper",
+      "url": "https://store.epicgames.com/fr/p/graveyard-keeper-fa5116",
+      "notified_at": "2026-12-20T17:52:24.398943+00:00",
+      "value": null
+    },
+    "upcoming_74af9838712c44f7a8c3fd70a42b8acb": {
+      "title": "Mystery Game 6 - Holiday Sale 2026",
+      "url": "https://store.epicgames.com/fr/p/[]",
+      "notified_at": "2026-12-20T17:52:24.398996+00:00",
+      "value": null
+    },
+    "8a611de5d91f43e29c37444728155304": {
+      "title": "Graveyard Keeper",
+      "url": "https://store.epicgames.com/fr/p/graveyard-keeper-graveyard-keeper-better-save-soul-24bed0",
+      "notified_at": "2026-12-20T17:52:24.399052+00:00",
+      "value": "17,99 €"
     }
   },
-  "updated_at": "2026-12-19T16:15:56.156798+00:00"
+  "updated_at": "2026-12-20T18:07:51.787979+00:00"
 }
