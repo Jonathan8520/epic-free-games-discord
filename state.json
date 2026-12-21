@@ -738,18 +738,24 @@
       "notified_at": "2026-12-20T17:52:24.398943+00:00",
       "value": null
     },
-    "upcoming_74af9838712c44f7a8c3fd70a42b8acb": {
-      "title": "Mystery Game 6 - Holiday Sale 2026",
-      "url": "https://store.epicgames.com/fr/p/[]",
-      "notified_at": "2026-12-20T17:52:24.398996+00:00",
-      "value": null
-    },
     "8a611de5d91f43e29c37444728155304": {
       "title": "Graveyard Keeper",
       "url": "https://store.epicgames.com/fr/p/graveyard-keeper-graveyard-keeper-better-save-soul-24bed0",
       "notified_at": "2026-12-20T17:52:24.399052+00:00",
       "value": "17,99 €"
+    },
+    "74af9838712c44f7a8c3fd70a42b8acb": {
+      "title": "Demonic Mahjong",
+      "url": "https://store.epicgames.com/fr/p/demonic-mahjong-b2778d",
+      "notified_at": "2026-12-21T16:00:21.048221+00:00",
+      "value": null
+    },
+    "upcoming_b2472cbf4aba450cb3b11381e23636a8": {
+      "title": "Mystery Game 7 - Holiday Sale 2026",
+      "url": "https://store.epicgames.com/fr/p/[]",
+      "notified_at": "2026-12-21T16:00:21.048317+00:00",
+      "value": null
     }
   },
-  "updated_at": "2026-12-20T18:07:51.787979+00:00"
+  "updated_at": "2026-12-21T16:15:50.481949+00:00"
 }
