@@ -147,5 +147,18 @@ class Bot(unittest.TestCase):
         self.assertNotIn("coquille", cart)
 
 
+class AttenteMobile(unittest.TestCase):
+    def follow(self, start, now):
+        with mock.patch.object(main, "datetime", wraps=datetime) as fake:
+            fake.now.return_value = datetime.fromisoformat(now + "+00:00")
+            return main._mobile_may_follow([{"start_date": start}])
+
+    def test_jeudi_a_la_sortie_seulement(self):
+        thursday, wednesday = "2026-12-24T16:00:00.000Z", "2026-12-23T16:00:00.000Z"
+        self.assertTrue(self.follow(thursday, "2026-12-24T16:00:20"))
+        self.assertFalse(self.follow(thursday, "2026-12-24T17:36:00"))
+        self.assertFalse(self.follow(wednesday, "2026-12-23T16:00:20"))
+
+
 if __name__ == "__main__":
     unittest.main()

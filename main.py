@@ -31,6 +31,7 @@ REFRESH_RETRIES  = 10   # l'API (servie par un CDN) peut basculer avec un peu de
 # Le giveaway mobile n'ouvre pas forcément en même temps que le PC (le 08/10 :
 # 15:05 UTC contre 15:00), et il n'est pas toujours annoncé à l'avance.
 MOBILE_WAIT_MAX  = timedelta(minutes=15)
+MOBILE_LATE_MAX  = timedelta(hours=1)  # au-delà, inutile de guetter : il ne vient plus
 
 # Ordre d'envoi des notifs sur Discord quand un run en a plusieurs :
 # violet = à venir (PC et mobile), vert = gratuit PC, rouge = gratuit mobile,
@@ -79,6 +80,15 @@ def _wait_for_release(games: list[dict]) -> list[dict]:
             time.sleep(60)
     log.warning("[RELEASE] API toujours pas à jour, le prochain run prendra le relais.")
     return games
+
+
+def _mobile_may_follow(new_games: list[dict]) -> bool:
+    """Le giveaway mobile ne change que le jeudi, avec la sortie PC. Pendant les
+    soldes de fin d'année le PC change tous les jours : guetter le mobile
+    retardait alors chaque notif de 15 min pour rien."""
+    now    = datetime.now(timezone.utc)
+    starts = [_parse_iso(g.get("start_date")) for g in new_games]
+    return any(s and s.weekday() == 3 and now - s < MOBILE_LATE_MAX for s in starts)
 
 
 def _wait_for_mobile(seen_ids: set) -> list[dict]:
@@ -182,7 +192,7 @@ def main():
         mobile_games = get_epic_mobile_games()
         seen_ids     = set(state._data["games"].keys())
         new_mobile   = get_new_mobile_games(mobile_games, seen_ids)
-        if new_current and not new_mobile:
+        if not new_mobile and _mobile_may_follow(new_current):
             new_mobile = _wait_for_mobile(seen_ids)
 
         for game in new_mobile:

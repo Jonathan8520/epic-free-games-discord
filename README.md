@@ -87,7 +87,8 @@ Va dans Actions → "Run workflow" pour tester.
 - En pratique, GitHub saute une bonne partie des crons (parfois 3 à 6 h sans
   run). Le run de sortie du jeudi fait donc tout lui-même : si le giveaway
   mobile n'est pas encore ouvert (il peut avoir quelques minutes de retard sur
-  le PC), il le guette jusqu'à 15 min avant d'envoyer les notifs.
+  le PC), il le guette jusqu'à 15 min avant d'envoyer les notifs. Les autres
+  jours, il n'attend pas : le giveaway mobile ne change que le jeudi.
 - Un seul run à la fois (`concurrency`) : pas de notif en double.
 - **Jeux mystère** (soldes de fin d'année, un jeu par jour) : Epic les publie sous
   une offre « coquille » sans prix, différente de celle du vrai jeu, qui passe
