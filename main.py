@@ -18,7 +18,7 @@ from functools import partial
 from datetime import datetime, timedelta, timezone
 from config import cfg
 from state import State
-from epic import get_free_games, get_surprise_free_games
+from epic import attach_real_offer, get_free_games, get_surprise_free_games, same_game
 from mobile import get_epic_mobile_games, get_new_mobile_games, scan_scheduled_claims, state_keys
 from notifier import notify_new_game, notify_upcoming_game, notify_surprise_game, notify_mobile_game, notify_recap, alert_api_down
 from logger import log
@@ -134,13 +134,27 @@ def main():
     recap_mobile: list[dict] = []
 
     # 3. Jeux actuellement gratuits
-    new_current = [g for g in current_games if not state.is_notified(g["id"])]
-    for game in new_current:
+    new_current = []
+    for game in current_games:
+        if state.is_notified(game["id"]):
+            continue
+        # Jeu mystère : le vrai jeu est une autre offre, que la recherche de
+        # surprises voit aussi à -100 %. On retient les deux ids, sinon il est
+        # annoncé deux fois (constaté tous les jours du 17 au 23/12/2026).
+        attach_real_offer(game)
+        real_id   = game.get("real_id")
+        announced = bool(real_id) and state.notified_since(real_id, game["start_date"])
+        state.mark_notified(game)
+        state.remove(f"upcoming_{game['id']}")
+        if announced:
+            log.info(f"Déjà annoncé en surprise : {game['title']}")
+            continue
+        if real_id:
+            state.mark_notified({**game, "id": real_id})
         log.info(f"Nouveau jeu détecté : {game['title']}")
         outbox["vert"].append(partial(notify_new_game, game))
         recap_pc.append(game)
-        state.mark_notified(game)
-        state.remove(f"upcoming_{game['id']}")
+        new_current.append(game)
 
     # 4. Jeux à venir → notification "bientôt gratuit"
     for game in upcoming_games:
@@ -152,11 +166,16 @@ def main():
 
     # 5. Surprise -100%
     for game in surprise:
-        if not state.is_notified(game["id"]):
-            log.info(f"Surprise gratuite détectée : {game['title']}")
-            outbox["jaune"].append(partial(notify_surprise_game, game))
-            recap_pc.append(game)
-            state.mark_notified(game)
+        if state.is_notified(game["id"]):
+            continue
+        state.mark_notified(game)
+        # Filet de sécurité si attach_real_offer n'a pas trouvé la vraie offre
+        if any(same_game(game, g) for g in current_games):
+            log.info(f"Surprise ignorée, c'est le jeu du moment : {game['title']}")
+            continue
+        log.info(f"Surprise gratuite détectée : {game['title']}")
+        outbox["jaune"].append(partial(notify_surprise_game, game))
+        recap_pc.append(game)
 
     # 6. Jeux gratuits mobiles (iOS / Android)
     try:

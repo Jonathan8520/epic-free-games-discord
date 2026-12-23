@@ -91,16 +91,11 @@ def _game_embed(game: dict, color: int = 0x1ED760,
                 "inline": True,
             })
 
-    # Lien principal (PC) + liens mobiles si la promo couvre iOS/Android
-    mobile_urls = game.get("mobile_urls") or {}
-    links = [f"💻 [PC]({url})"]
-    if mobile_urls.get("ios"):
-        links.append(f"📱 [iOS]({mobile_urls['ios']})")
-    if mobile_urls.get("android"):
-        links.append(f"🤖 [Android]({mobile_urls['android']})")
+    # PC seulement : iOS et Android sont des offres à part, souvent payantes quand
+    # le jeu PC est gratuit. Un vrai giveaway mobile a sa propre notif rouge.
     fields.append({
         "name"  : "Récupérer le jeu",
-        "value" : " · ".join(links),
+        "value" : f"💻 [PC]({url})",
         "inline": True,
     })
 
@@ -127,9 +122,10 @@ def notify_new_game(game: dict):
 
 
 def notify_upcoming_game(game: dict):
-    """Notifie d'un jeu qui sera gratuit la semaine prochaine."""
+    """Notifie d'un jeu bientôt gratuit (la semaine suivante, ou le lendemain
+    pendant les soldes de fin d'année)."""
     embed = _game_embed(game, color=0x7F77DD,
-                        default_footer="Epic Games Store • Gratuit la semaine prochaine")
+                        default_footer="Epic Games Store • Bientôt gratuit")
     embed["title"] = f"🔜 {game['title']}"
     _post(cfg.DISCORD_WEBHOOK, {"embeds": [embed]})
     log.info(f"[NOTIFIER] Notif upcoming envoyée pour {game['title']}")
@@ -266,10 +262,14 @@ def cart_offers(game: dict) -> list[tuple[str, str]]:
 
     Un seul couple par jeu, PC comme mobile. Côté mobile le namespace s'appelle
     `sandbox_id` dans le payload de l'API : c'est la même valeur.
+    Un jeu mystère dont la vraie offre est inconnue n'en a aucun : sa coquille
+    n'est pas commandable et bloquerait tout le panier.
     """
     chosen = pick_cart_offer(game)
     if chosen:
         pairs = [(chosen.get("namespace", ""), chosen.get("id", ""))]
+    elif game.get("placeholder"):
+        pairs = []
     else:
         pairs = [(game.get("namespace") or game.get("sandbox_id") or "", game.get("id", ""))]
     return [(ns, oid) for ns, oid in pairs if ns and oid]

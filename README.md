@@ -5,7 +5,7 @@ notifie sur Discord avec un lien direct pour les réclamer en 2 clics.
 
 **Ce qu'il fait :**
 - 🎮 Notifie les jeux gratuits **de la semaine** (1-2 jeux/semaine)
-- 🔜 Notifie les jeux gratuits **à venir la semaine prochaine**
+- 🔜 Notifie les jeux **bientôt gratuits**
 - 💎 Détecte les jeux à **-100% surprise** hors promo hebdo (rare)
 - 📱 Notifie les jeux gratuits **mobiles** (iOS/Android) via l'API du store mobile Epic
 - ⏰ Affiche les **dates de début/fin** avec timestamps Discord auto-localisés
@@ -27,6 +27,7 @@ notifie sur Discord avec un lien direct pour les réclamer en 2 clics.
 ├── state.py                   → Gestion état persistant
 ├── logger.py                  → Logs
 ├── test_recap.py              → Test du récap et de son bouton panier
+├── test_doublons.py           → Tests hors ligne : un jeu = une seule notif
 │
 ├── requirements.txt
 ├── .env.example
@@ -88,6 +89,12 @@ Va dans Actions → "Run workflow" pour tester.
   mobile n'est pas encore ouvert (il peut avoir quelques minutes de retard sur
   le PC), il le guette jusqu'à 15 min avant d'envoyer les notifs.
 - Un seul run à la fois (`concurrency`) : pas de notif en double.
+- **Jeux mystère** (soldes de fin d'année, un jeu par jour) : Epic les publie sous
+  une offre « coquille » sans prix, différente de celle du vrai jeu, qui passe
+  elle aussi à -100 %. Le bot retrouve la vraie offre par la page du jeu et retient
+  les deux ids, pour n'envoyer qu'une notif.
+- Les notifs PC n'ont pas de lien iOS/Android : ce sont des offres à part, en
+  général payantes. Un jeu gratuit sur mobile a sa propre notif rouge.
 - Quand un run a plusieurs notifs, elles partent toujours dans le même ordre :
   violet (à venir), vert (gratuit PC), rouge (gratuit mobile), jaune (surprise),
   puis le récap. Ordre réglable via `OUTBOX_ORDER` dans `main.py`.

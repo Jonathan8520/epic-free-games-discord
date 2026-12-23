@@ -61,6 +61,18 @@ class State:
     def is_notified(self, game_id: str) -> bool:
         return game_id in self._data["games"]
 
+    def notified_since(self, game_id: str, since: str | None) -> bool:
+        """True si ce jeu a été notifié depuis `since` (début ISO de la promo).
+        Une notif plus ancienne concerne une promo passée : elle ne compte pas."""
+        entry = self._data["games"].get(game_id)
+        if not entry or not since:
+            return False
+        try:
+            return (datetime.fromisoformat(entry["notified_at"].replace("Z", "+00:00"))
+                    >= datetime.fromisoformat(since.replace("Z", "+00:00")))
+        except (KeyError, AttributeError, TypeError, ValueError):
+            return False
+
     def mark_notified(self, game: dict):
         self._data["games"][game["id"]] = {
             "title"      : game["title"],

@@ -67,58 +67,45 @@ def _is_free_next(game: dict) -> bool:
     return start > now
 
 
-def _all_page_slugs(game: dict) -> list[str]:
-    """Retourne tous les pageSlug trouvés dans catalogNs/offerMappings."""
-    slugs = []
-    for source in ("catalogNs", "offerMappings"):
-        try:
-            container = game.get(source, {})
-            mappings = container.get("mappings", []) if isinstance(container, dict) else container
-            for m in mappings or []:
-                s = m.get("pageSlug")
-                if s and s not in slugs:
-                    slugs.append(s)
-        except (AttributeError, TypeError):
-            pass
-    return slugs
+def _page_slugs(game: dict, source: str) -> list[str]:
+    """Les pageSlug de `catalogNs` (tout le jeu) ou `offerMappings` (cette offre)."""
+    container = game.get(source) or {}
+    mappings  = container.get("mappings") if isinstance(container, dict) else container
+    return [m["pageSlug"] for m in mappings or [] if m.get("pageSlug")]
 
 
-def _classify_slug(slug: str) -> str:
-    """
-    Détermine la plateforme à partir du slug.
-    Les pages mobile ont '-ios-' ou '-android-' avant le hash final.
-    """
+def _is_mobile_slug(slug: str) -> bool:
+    """Les pages mobiles ont '-ios-' ou '-android-' avant le hash final."""
     s = slug.lower()
-    if "-ios-" in s or s.endswith("-ios"):
-        return "ios"
-    if "-android-" in s or s.endswith("-android"):
-        return "android"
-    return "pc"
-
-
-def _split_slugs_by_platform(game: dict) -> dict[str, str]:
-    """
-    Retourne un dict {platform: slug} où platform ∈ {pc, ios, android}.
-    Si plusieurs slugs partagent une plateforme, garde le premier.
-    """
-    result: dict[str, str] = {}
-    for slug in _all_page_slugs(game):
-        plat = _classify_slug(slug)
-        result.setdefault(plat, slug)
-    return result
+    return any(f"-{p}-" in s or s.endswith(f"-{p}") for p in ("ios", "android"))
 
 
 def _extract_slug(game: dict) -> str:
-    """Slug principal — priorité PC, sinon n'importe lequel."""
-    slugs = _split_slugs_by_platform(game)
-    if slugs:
-        return slugs.get("pc") or next(iter(slugs.values()))
+    """
+    Slug de la page PC de l'offre ("" si inconnu).
 
-    # Fallback legacy
-    slug = game.get("productSlug") or game.get("urlSlug") or ""
-    if slug:
-        return slug.split("/")[0]
-    return ""
+    offerMappings d'abord : c'est la page de cette offre précise. catalogNs liste
+    toutes les pages du jeu dans le désordre (démo, DLC, versions mobiles) et
+    menait par exemple au Supporter Pack de Dungeon Clawler au lieu du jeu.
+    """
+    slugs = _page_slugs(game, "offerMappings") + _page_slugs(game, "catalogNs")
+    if slugs:
+        return next((s for s in slugs if not _is_mobile_slug(s)), slugs[0])
+
+    # Un jeu mystère pas encore révélé a pour productSlug la chaîne "[]".
+    slug = (game.get("productSlug") or "").split("/")[0]
+    return slug if slug != "[]" else ""
+
+
+def _is_placeholder(game: dict) -> bool:
+    """
+    Offre « Mystery Game » des soldes de fin d'année : une coquille sans page ni
+    prix, avec un id et un namespace à elle. Le vrai jeu est une autre offre, que
+    seul productSlug permet de retrouver (voir attach_real_offer).
+    """
+    return bool(game.get("isCodeRedemptionOnly")) and not (
+        _page_slugs(game, "offerMappings") or _page_slugs(game, "catalogNs")
+    )
 
 
 def _discount_end_date(game: dict) -> str | None:
@@ -138,20 +125,11 @@ def _discount_end_date(game: dict) -> str | None:
 
 
 def _parse_game(game: dict, status: str) -> dict:
-    slugs = _split_slugs_by_platform(game)
-    # _extract_slug inclut le fallback productSlug/urlSlug pour les jeux sans catalogNs.mappings
-    main_slug = _extract_slug(game)
+    slug = _extract_slug(game)
     url = (
-        f"https://store.epicgames.com/fr/p/{main_slug}"
-        if main_slug else "https://store.epicgames.com/fr/free-games"
+        f"https://store.epicgames.com/fr/p/{slug}"
+        if slug else "https://store.epicgames.com/fr/free-games"
     )
-
-    # URLs supplémentaires pour les versions mobile, si elles existent
-    mobile_urls = {}
-    if slugs.get("ios"):
-        mobile_urls["ios"] = f"https://store.epicgames.com/fr/p/{slugs['ios']}"
-    if slugs.get("android"):
-        mobile_urls["android"] = f"https://store.epicgames.com/fr/p/{slugs['android']}"
 
     # Dates de la promo (current ou upcoming selon le statut)
     if status == "surprise":
@@ -166,12 +144,13 @@ def _parse_game(game: dict, status: str) -> dict:
         "id"             : game.get("id", ""),
         "title"          : game.get("title", "Jeu inconnu"),
         "description"    : game.get("description", ""),
+        "slug"           : slug,
         "url"            : url,
-        "mobile_urls"    : mobile_urls,
         "image"          : _extract_image(game),
         "original_price" : _extract_price(game),
         "status"         : status,
         "namespace"      : game.get("namespace", ""),
+        "placeholder"    : _is_placeholder(game),
         "offer_type"     : game.get("offerType", ""),
         "start_date"     : start_date,
         "end_date"       : end_date,
@@ -206,9 +185,70 @@ def get_free_games() -> list[dict]:
     return result
 
 
-# ── Bonus : -100% surprise (hors promo hebdo) ──────────────────
-
 GRAPHQL_URL = "https://store.epicgames.com/graphql"
+
+
+# ── Jeux mystère : retrouver la vraie offre ────────────────────
+
+PAGE_OFFER_QUERY = """
+query pageOffer($slug: String!, $country: String!, $locale: String!) {
+  StorePageMapping {
+    mapping(pageSlug: $slug) {
+      mappings {
+        offer(locale: $locale) {
+          id
+          namespace
+          price(country: $country) {
+            totalPrice { fmtPrice(locale: $locale) { originalPrice } }
+          }
+        }
+      }
+    }
+  }
+}
+"""
+
+
+def attach_real_offer(game: dict) -> None:
+    """
+    Complète un jeu mystère avec l'offre du vrai jeu, trouvée par sa page :
+    `real_id` (pour ne pas le réannoncer en surprise), le prix habituel et
+    l'offre à mettre au panier. Sans effet sur un jeu normal ou si Epic ne
+    répond pas : la notif part quand même, sans prix.
+    """
+    if not game["placeholder"] or not game["slug"]:
+        return
+    try:
+        resp = requests.post(
+            GRAPHQL_URL,
+            json={
+                "query"    : PAGE_OFFER_QUERY,
+                "variables": {"slug": game["slug"], "country": "FR", "locale": "fr"},
+            },
+            headers=HEADERS,
+            timeout=15,
+        )
+        resp.raise_for_status()
+        offer = resp.json()["data"]["StorePageMapping"]["mapping"]["mappings"]["offer"]
+        real_id, namespace = offer["id"], offer["namespace"]
+    except (requests.RequestException, KeyError, TypeError, ValueError) as e:
+        log.warning(f"[MYSTERE] Vraie offre introuvable pour {game['title']} : {e!r}")
+        return
+
+    game["real_id"]        = real_id
+    game["cart_offers"]    = [{"platform": "pc", "namespace": namespace, "id": real_id}]
+    game["original_price"] = game["original_price"] or _extract_price(offer)
+    log.info(f"[MYSTERE] {game['title']} : vraie offre {real_id}")
+
+
+def same_game(a: dict, b: dict) -> bool:
+    """Même jeu sous deux offres différentes : même page, ou même titre."""
+    if a["slug"] and a["slug"] == b["slug"]:
+        return True
+    return a["title"].strip().casefold() == b["title"].strip().casefold()
+
+
+# ── Bonus : -100% surprise (hors promo hebdo) ──────────────────
 
 SEARCH_QUERY = """
 query searchStoreQuery($category: String, $count: Int, $country: String!, $locale: String,
@@ -296,7 +336,12 @@ def get_surprise_free_games(exclude_ids: set[str] | None = None) -> list[dict]:
         if current_price != 0 or original == 0:
             continue
 
-        result.append(_parse_game(game, "surprise"))
+        parsed = _parse_game(game, "surprise")
+        # Le catalogue garde parfois le prix à 0 un moment après la fin de la promo
+        end = parsed["end_date"]
+        if end and datetime.fromisoformat(end.replace("Z", "+00:00")) <= datetime.now(timezone.utc):
+            continue
+        result.append(parsed)
 
     log.info(f"[SURPRISE] {len(result)} jeu(x) à -100% hors promo hebdo.")
     return result
