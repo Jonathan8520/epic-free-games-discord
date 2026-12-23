@@ -72,6 +72,30 @@ git checkout main
 ### 4. C'est tout
 Va dans Actions → "Run workflow" pour tester.
 
+### 5. Déclenchement fiable (recommandé)
+Les crons de GitHub sautent presque tous : en décembre 2026, environ 3 runs par
+jour au lieu de 72, avec jusqu'à 26 h sans run. Un cron externe gratuit
+([cron-job.org](https://cron-job.org)) lance le workflow à l'heure, ceux de GitHub
+restent en secours.
+
+1. Créer un token GitHub *fine-grained* limité à **ce dépôt**, avec la seule
+   permission **Actions : Read and write**.
+2. Sur cron-job.org, créer un job :
+
+| Réglage | Valeur |
+|---|---|
+| URL | `https://api.github.com/repos/Jonathan8520/epic-free-games-discord/actions/workflows/epic.yml/dispatches` |
+| Horaire | toutes les heures, minutes 8, 28 et 48, fuseau Europe/Paris |
+| Méthode | `POST` |
+| En-tête `Authorization` | `Bearer <token>` |
+| En-tête `Accept` | `application/vnd.github+json` |
+| En-tête `Content-Type` | `application/json` |
+| Corps | `{"ref":"main"}` |
+
+Le run de 16h48 attend la sortie de 17h. Le token ne va que dans cron-job.org,
+jamais dans le dépôt. Activer l'alerte mail en cas d'échec : elle prévient quand
+le token expire.
+
 ---
 
 ## 💡 Fonctionnement
