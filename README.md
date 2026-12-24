@@ -118,6 +118,10 @@ le token expire.
   une offre « coquille » sans prix, différente de celle du vrai jeu, qui passe
   elle aussi à -100 %. Le bot retrouve la vraie offre par la page du jeu et retient
   les deux ids, pour n'envoyer qu'une notif.
+- Avant d'envoyer, le bot vérifie que chaque jeu coûte vraiment **0 €** dans la
+  boutique (Epic annonce parfois la promo quelques minutes avant de baisser le
+  prix). Il attend 10 min au plus ; un jeu encore payant n'est jamais mis dans le
+  panier du récap.
 - Les notifs PC n'ont pas de lien iOS/Android : ce sont des offres à part, en
   général payantes. Un jeu gratuit sur mobile a sa propre notif rouge.
 - Quand un run a plusieurs notifs, elles partent toujours dans le même ordre :

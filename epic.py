@@ -241,6 +241,37 @@ def attach_real_offer(game: dict) -> None:
     log.info(f"[MYSTERE] {game['title']} : vraie offre {real_id}")
 
 
+OFFER_PRICE_QUERY = """
+query offerPrice($id: String!, $namespace: String!, $country: String!) {
+  Catalog {
+    catalogOffer(id: $id, namespace: $namespace) {
+      price(country: $country) { totalPrice { discountPrice } }
+    }
+  }
+}
+"""
+
+
+def is_free_in_store(namespace: str, offer_id: str) -> bool | None:
+    """True si l'offre (PC ou mobile) coûte vraiment 0 € en ce moment, None si
+    Epic ne répond pas. Une promo peut être annoncée avant que le prix baisse."""
+    try:
+        resp = requests.post(
+            GRAPHQL_URL,
+            json={
+                "query"    : OFFER_PRICE_QUERY,
+                "variables": {"id": offer_id, "namespace": namespace, "country": "FR"},
+            },
+            headers=HEADERS,
+            timeout=15,
+        )
+        resp.raise_for_status()
+        return resp.json()["data"]["Catalog"]["catalogOffer"]["price"]["totalPrice"]["discountPrice"] == 0
+    except (requests.RequestException, KeyError, TypeError, ValueError) as e:
+        log.warning(f"[PRIX] Prix illisible pour l'offre {offer_id} : {e!r}")
+        return None
+
+
 def same_game(a: dict, b: dict) -> bool:
     """Même jeu sous deux offres différentes : même page, ou même titre."""
     if a["slug"] and a["slug"] == b["slug"]:

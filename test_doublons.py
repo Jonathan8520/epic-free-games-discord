@@ -1,6 +1,6 @@
 """
 test_doublons.py — Un jeu gratuit = une seule notif, quel que soit l'ordre dans
-lequel les API d'Epic le montrent. Hors ligne : ni Epic ni Discord ne sont appelés.
+lequel les API d'Epic le montrent, et jamais de jeu payant au panier. Hors ligne : ni Epic ni Discord ne sont appelés.
 
     py -3 test_doublons.py
 """
@@ -67,12 +67,23 @@ class Bot(unittest.TestCase):
         with open(self.state_file, "w") as f:
             json.dump({"games": games}, f)
 
-    def run_bot(self, promos=(), surprises=(), mobile=(), lookup=True):
-        """Un run complet. Retourne les embeds envoyés à Discord."""
+    def run_bot(self, promos=(), surprises=(), mobile=(), lookup=True, prices=None):
+        """Un run complet. Retourne les embeds envoyés à Discord.
+        prices : {offerId: prix successifs en centimes}, 0 par défaut ; None = illisible."""
+        prices = {k: list(v) for k, v in (prices or {}).items()}
+
         def response(elements):
             return mock.Mock(json=lambda: {"data": {"Catalog": {"searchStore": {"elements": list(elements)}}}})
 
+        def price(offer_id):
+            values = prices.get(offer_id, [0])
+            value  = values.pop(0) if len(values) > 1 else values[0]
+            total  = None if value is None else {"totalPrice": {"discountPrice": value}}
+            return mock.Mock(json=lambda: {"data": {"Catalog": {"catalogOffer": {"price": total}}}})
+
         def post(url, json=None, **_):
+            if "catalogOffer" in json["query"]:
+                return price(json["variables"]["id"])
             if "StorePageMapping" not in json["query"]:
                 return response(surprises)
             if not lookup:
@@ -81,12 +92,15 @@ class Bot(unittest.TestCase):
             return mock.Mock(json=lambda: {"data": {"StorePageMapping": {"mapping": {"mappings": {"offer": offer}}}}})
 
         sent = []
+        clock = iter(range(0, 10**6, 30))  # chaque lecture de l'heure avance de 30 s
         with mock.patch.object(main.cfg, "STATE_FILE", self.state_file, create=True), \
              mock.patch.object(epic.requests, "get", lambda *a, **k: response(promos)), \
              mock.patch.object(epic.requests, "post", post), \
              mock.patch.object(main, "get_epic_mobile_games", lambda fresh=False: list(mobile)), \
              mock.patch.object(main, "scan_scheduled_claims", lambda: []), \
              mock.patch.object(main, "MOBILE_WAIT_MAX", timedelta(0)), \
+             mock.patch.object(main.time, "sleep"), \
+             mock.patch.object(main.time, "monotonic", lambda: next(clock)), \
              mock.patch.object(notifier, "_post", lambda url, payload, **k: sent.append(payload["embeds"][0]) or True):
             main.main()
         return sent
@@ -145,6 +159,21 @@ class Bot(unittest.TestCase):
         cart = str(self.run_bot([mystery()], [], [MOBILE], lookup=False)[-1])
         self.assertIn("offers=1-ns-m-m", cart)
         self.assertNotIn("coquille", cart)
+
+    def test_attend_le_prix_a_zero(self):
+        # 24/12/2026 : Sea of Stars encore à 31,39 € dans le panier à la sortie
+        cart = str(self.run_bot([mystery()], [], [MOBILE], prices={"vrai": [3139, 3139, 0]})[-1])
+        self.assertIn("offers=1-ns-vrai-vrai", cart)
+        self.assertNotIn("Pas encore à 0 €", cart)
+
+    def test_jeu_encore_payant_jamais_au_panier(self):
+        for price in (3139, None):
+            self.write_state({})
+            sent = self.run_bot([mystery()], [], [MOBILE], prices={"vrai": [price]})
+            self.assertEqual([e["title"] for e in sent], ["🎮 Fortune Seller", "📱 Jeu mobile", "📋 Récapitulatif"])
+            self.assertNotIn("offers=1-ns-vrai-vrai", str(sent[-1]))
+            self.assertIn("offers=1-ns-m-m", str(sent[-1]))
+            self.assertIn("Pas encore à 0 €", str(sent[-1]))
 
 
 class AttenteMobile(unittest.TestCase):

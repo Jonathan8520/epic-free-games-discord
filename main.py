@@ -18,9 +18,9 @@ from functools import partial
 from datetime import datetime, timedelta, timezone
 from config import cfg
 from state import State
-from epic import attach_real_offer, get_free_games, get_surprise_free_games, same_game
+from epic import attach_real_offer, get_free_games, get_surprise_free_games, is_free_in_store, same_game
 from mobile import get_epic_mobile_games, get_new_mobile_games, scan_scheduled_claims, state_keys
-from notifier import notify_new_game, notify_upcoming_game, notify_surprise_game, notify_mobile_game, notify_recap, alert_api_down
+from notifier import notify_new_game, notify_upcoming_game, notify_surprise_game, notify_mobile_game, notify_recap, alert_api_down, cart_offers
 from logger import log
 
 
@@ -32,6 +32,9 @@ REFRESH_RETRIES  = 10   # l'API (servie par un CDN) peut basculer avec un peu de
 # 15:05 UTC contre 15:00), et il n'est pas toujours annoncé à l'avance.
 MOBILE_WAIT_MAX  = timedelta(minutes=15)
 MOBILE_LATE_MAX  = timedelta(hours=1)  # au-delà, inutile de guetter : il ne vient plus
+# Epic annonce parfois la promo avant de baisser le prix (le 24/12 : Sea of Stars
+# encore à 31,39 € dans le panier à 17:02).
+PRICE_WAIT_MAX   = timedelta(minutes=10)
 
 # Ordre d'envoi des notifs sur Discord quand un run en a plusieurs :
 # violet = à venir (PC et mobile), vert = gratuit PC, rouge = gratuit mobile,
@@ -106,6 +109,24 @@ def _wait_for_mobile(seen_ids: set) -> list[dict]:
             return new_mobile
     log.warning("[MOBILE] Toujours aucun nouveau giveaway mobile, le prochain run prendra le relais.")
     return []
+
+
+def _wait_for_prices(games: list[dict]) -> None:
+    """Attend que chaque jeu annoncé coûte vraiment 0 € dans la boutique, pendant
+    PRICE_WAIT_MAX au plus. Un jeu dont la gratuité n'est pas confirmée est marqué
+    `price_pending` : il est annoncé, mais jamais mis dans le panier."""
+    deadline = time.monotonic() + PRICE_WAIT_MAX.total_seconds()
+    pending  = [g for g in games if cart_offers(g)]
+    while True:
+        prices  = [(g, is_free_in_store(*cart_offers(g)[0])) for g in pending]
+        pending = [g for g, free in prices if not free]
+        if not pending or time.monotonic() >= deadline:
+            break
+        log.info(f"[PRIX] Pas encore à 0 € : {', '.join(g['title'] for g in pending)}, nouvel essai dans 30 s.")
+        time.sleep(30)
+    for game in pending:
+        log.warning(f"[PRIX] {game['title']} : gratuité non confirmée, hors du panier.")
+        game["price_pending"] = True
 
 
 def main():
@@ -226,6 +247,7 @@ def main():
         log.warning(f"[MOBILE] Erreur récupération jeux mobiles : {e}")
 
     # 7. Envoi dans l'ordre : violet, vert, rouge, jaune, puis le récap
+    _wait_for_prices(recap_pc + recap_mobile)
     for color in OUTBOX_ORDER:
         for send in outbox[color]:
             send()

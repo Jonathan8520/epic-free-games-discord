@@ -263,8 +263,11 @@ def cart_offers(game: dict) -> list[tuple[str, str]]:
     Un seul couple par jeu, PC comme mobile. Côté mobile le namespace s'appelle
     `sandbox_id` dans le payload de l'API : c'est la même valeur.
     Un jeu mystère dont la vraie offre est inconnue n'en a aucun : sa coquille
-    n'est pas commandable et bloquerait tout le panier.
+    n'est pas commandable et bloquerait tout le panier. Un jeu dont le prix n'est
+    pas encore tombé à 0 € non plus : le panier le ferait payer.
     """
+    if game.get("price_pending"):
+        return []
     chosen = pick_cart_offer(game)
     if chosen:
         pairs = [(chosen.get("namespace", ""), chosen.get("id", ""))]
@@ -322,12 +325,22 @@ def notify_recap(pc_games: list[dict], mobile_games: list[dict] | None = None):
     fields = [{"name": "À réclamer", "value": "\n".join(lines), "inline": False}]
 
     in_cart = [g for g in pc_games + mobile_games if cart_offers(g)]
-    no_cart = [g for g in mobile_games if not cart_offers(g)]
+    pending = [g for g in pc_games + mobile_games if g.get("price_pending")]
+    no_cart = [g for g in mobile_games if not cart_offers(g) and g not in pending]
     cart    = build_cart_url(in_cart)
     if cart:
         fields.append({
             "name"  : "Tout réclamer d'un coup",
-            "value" : f"🛒 [Ouvrir le panier avec {_plural(len(in_cart), 'jeu', 'jeux')}]({cart})",
+            "value" : f"🛒 [Ouvrir le panier avec {_plural(len(in_cart), 'jeu', 'jeux')}]({cart})\n"
+                      "Vérifie que le total est à 0,00 € avant de valider.",
+            "inline": False,
+        })
+    if pending:
+        fields.append({
+            "name"  : "⏳ Pas encore à 0 €",
+            "value" : ", ".join(g.get("title", "?") for g in pending)
+                      + " : Epic n'a pas encore appliqué la gratuité. Réessaie un peu plus tard"
+                      + " depuis le lien du jeu, et ne paie rien.",
             "inline": False,
         })
     if no_cart:
@@ -338,8 +351,8 @@ def notify_recap(pc_games: list[dict], mobile_games: list[dict] | None = None):
                       + " n'a pas d'offre acceptée par le panier web.",
             "inline": False,
         })
-    elif mobile_games:
-        picked = {(pick_cart_offer(g) or {}).get("platform") for g in mobile_games}
+    elif any(cart_offers(g) for g in mobile_games):
+        picked = {(pick_cart_offer(g) or {}).get("platform") for g in mobile_games if cart_offers(g)}
         versions = " / ".join(PLATFORM_LABELS[p] for p in CART_PLATFORM_PRIORITY if p in picked)
         fields.append({
             "name"  : "Mobile",
