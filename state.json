@@ -798,12 +798,6 @@
       "notified_at": "2026-12-24T16:00:21.133721+00:00",
       "value": "31,39 €"
     },
-    "upcoming_b147a2be906141109b85a94b5a8d54e0": {
-      "title": "Mystery Game 10 - Holiday Sale 2026",
-      "url": "https://store.epicgames.com/fr/free-games",
-      "notified_at": "2026-12-24T16:00:21.133839+00:00",
-      "value": null
-    },
     "mobile_calico": {
       "title": "Calico",
       "url": "https://store.epicgames.com/fr/p/calico-ios-868e00",
@@ -815,7 +809,19 @@
       "url": "https://store.epicgames.com/fr/free-games",
       "notified_at": "2026-12-25T15:28:37.418293+00:00",
       "value": null
+    },
+    "b147a2be906141109b85a94b5a8d54e0": {
+      "title": "DEATHLOOP",
+      "url": "https://store.epicgames.com/fr/p/deathloop",
+      "notified_at": "2026-12-25T16:00:20.802079+00:00",
+      "value": "59,99 €"
+    },
+    "b1f88c2f7d114879838a3e79d1d6f163": {
+      "title": "DEATHLOOP",
+      "url": "https://store.epicgames.com/fr/p/deathloop",
+      "notified_at": "2026-12-25T16:00:20.802107+00:00",
+      "value": "59,99 €"
     }
   },
-  "updated_at": "2026-12-25T15:28:39.452619+00:00"
+  "updated_at": "2026-12-25T16:00:24.885293+00:00"
 }
