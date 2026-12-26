@@ -804,12 +804,6 @@
       "notified_at": "2026-12-24T16:02:26.081712+00:00",
       "value": "4,49 €"
     },
-    "upcoming_a8e2ea044b3940f5ac72d4a6b287f3b4": {
-      "title": "Mystery Game 11 - Holiday Sale 2026",
-      "url": "https://store.epicgames.com/fr/free-games",
-      "notified_at": "2026-12-25T15:28:37.418293+00:00",
-      "value": null
-    },
     "b147a2be906141109b85a94b5a8d54e0": {
       "title": "DEATHLOOP",
       "url": "https://store.epicgames.com/fr/p/deathloop",
@@ -827,7 +821,25 @@
       "url": "https://store.epicgames.com/fr/p/the-seven-enchantments-374db8",
       "notified_at": "2026-12-25T21:08:26.193640+00:00",
       "value": "8,99 €"
+    },
+    "a8e2ea044b3940f5ac72d4a6b287f3b4": {
+      "title": "UNBEATABLE",
+      "url": "https://store.epicgames.com/fr/p/unbeatable-e0ea49",
+      "notified_at": "2026-12-26T16:00:21.196538+00:00",
+      "value": "27,99 €"
+    },
+    "0d42c23fb677435c9a8acbc5531f52e7": {
+      "title": "UNBEATABLE",
+      "url": "https://store.epicgames.com/fr/p/unbeatable-e0ea49",
+      "notified_at": "2026-12-26T16:00:21.196571+00:00",
+      "value": "27,99 €"
+    },
+    "upcoming_c44e9c5a41fd409baca8acb28887ecd8": {
+      "title": "Mystery Game 12 - Holiday Sale 2026",
+      "url": "https://store.epicgames.com/fr/free-games",
+      "notified_at": "2026-12-26T16:00:21.196788+00:00",
+      "value": null
     }
   },
-  "updated_at": "2026-12-25T21:08:27.850663+00:00"
+  "updated_at": "2026-12-26T16:00:23.824030+00:00"
 }
