@@ -846,12 +846,6 @@
       "notified_at": "2026-12-27T16:00:21.344461+00:00",
       "value": "13,49 €"
     },
-    "upcoming_a531d855e14041518358f2d1f743adde": {
-      "title": "Mystery Game 13 - Holiday Sale 2026",
-      "url": "https://store.epicgames.com/fr/free-games",
-      "notified_at": "2026-12-27T16:00:21.344557+00:00",
-      "value": null
-    },
     "7c54a54697c143ba8de1f0b13c0c716e": {
       "title": "Two Skateboards Driving Simulator",
       "url": "https://store.epicgames.com/fr/p/two-skateboards-driving-simulator-c0ea1f",
@@ -863,7 +857,19 @@
       "url": "https://store.epicgames.com/fr/free-games",
       "notified_at": "2026-12-28T15:28:28.506303+00:00",
       "value": null
+    },
+    "a531d855e14041518358f2d1f743adde": {
+      "title": "Alien: Isolation",
+      "url": "https://store.epicgames.com/fr/p/alien-isolation",
+      "notified_at": "2026-12-28T16:00:21.046976+00:00",
+      "value": "39,99 €"
+    },
+    "d37f3694e7a04edb8347f3cb6320f9d3": {
+      "title": "Alien: Isolation",
+      "url": "https://store.epicgames.com/fr/p/alien-isolation",
+      "notified_at": "2026-12-28T16:00:21.046991+00:00",
+      "value": "39,99 €"
     }
   },
-  "updated_at": "2026-12-28T15:28:30.702154+00:00"
+  "updated_at": "2026-12-28T16:00:23.255862+00:00"
 }
