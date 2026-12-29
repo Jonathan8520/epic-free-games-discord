@@ -852,12 +852,6 @@
       "notified_at": "2026-12-27T23:08:30.876802+00:00",
       "value": "1,79 €"
     },
-    "upcoming_6530149f2d574e2a923fe059027e1473": {
-      "title": "Mystery Game 14 - Holiday Sale 2026",
-      "url": "https://store.epicgames.com/fr/free-games",
-      "notified_at": "2026-12-28T15:28:28.506303+00:00",
-      "value": null
-    },
     "a531d855e14041518358f2d1f743adde": {
       "title": "Alien: Isolation",
       "url": "https://store.epicgames.com/fr/p/alien-isolation",
@@ -875,7 +869,19 @@
       "url": "https://store.epicgames.com/fr/free-games",
       "notified_at": "2026-12-29T15:28:25.703724+00:00",
       "value": null
+    },
+    "6530149f2d574e2a923fe059027e1473": {
+      "title": "The Survivalists",
+      "url": "https://store.epicgames.com/fr/p/the-survivalists-a43bfc",
+      "notified_at": "2026-12-29T16:00:21.401293+00:00",
+      "value": "24,99 €"
+    },
+    "2db7e2a243e844cc83613dbd73c710d7": {
+      "title": "The Survivalists",
+      "url": "https://store.epicgames.com/fr/p/the-survivalists-a43bfc",
+      "notified_at": "2026-12-29T16:00:21.401311+00:00",
+      "value": "24,99 €"
     }
   },
-  "updated_at": "2026-12-29T15:28:27.584776+00:00"
+  "updated_at": "2026-12-29T16:00:24.349738+00:00"
 }
