@@ -864,12 +864,6 @@
       "notified_at": "2026-12-28T16:00:21.046991+00:00",
       "value": "39,99 €"
     },
-    "upcoming_59e442a7230d4f5ea04d51c79d4eda1e": {
-      "title": "Mystery Game 15 - Holiday Sale 2026",
-      "url": "https://store.epicgames.com/fr/free-games",
-      "notified_at": "2026-12-29T15:28:25.703724+00:00",
-      "value": null
-    },
     "6530149f2d574e2a923fe059027e1473": {
       "title": "The Survivalists",
       "url": "https://store.epicgames.com/fr/p/the-survivalists-a43bfc",
@@ -887,7 +881,19 @@
       "url": "https://store.epicgames.com/fr/free-games",
       "notified_at": "2026-12-30T15:28:24.854634+00:00",
       "value": null
+    },
+    "59e442a7230d4f5ea04d51c79d4eda1e": {
+      "title": "Another Crab's Treasure",
+      "url": "https://store.epicgames.com/fr/p/another-crabs-treasure-643c46",
+      "notified_at": "2026-12-30T16:00:21.217049+00:00",
+      "value": "29,99 €"
+    },
+    "0b2f91f828b54f7baaabc88e7b288849": {
+      "title": "Another Crab's Treasure",
+      "url": "https://store.epicgames.com/fr/p/another-crabs-treasure-643c46",
+      "notified_at": "2026-12-30T16:00:21.217066+00:00",
+      "value": "29,99 €"
     }
   },
-  "updated_at": "2026-12-30T15:28:26.700389+00:00"
+  "updated_at": "2026-12-30T16:00:25.345719+00:00"
 }
