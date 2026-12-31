@@ -876,12 +876,6 @@
       "notified_at": "2026-12-29T16:00:21.401311+00:00",
       "value": "24,99 €"
     },
-    "upcoming_bc46e442de0b4d2aaf317a947e1c0ce1": {
-      "title": "Mystery Game 16 - Holiday Sale 2026",
-      "url": "https://store.epicgames.com/fr/free-games",
-      "notified_at": "2026-12-30T15:28:24.854634+00:00",
-      "value": null
-    },
     "59e442a7230d4f5ea04d51c79d4eda1e": {
       "title": "Another Crab's Treasure",
       "url": "https://store.epicgames.com/fr/p/another-crabs-treasure-643c46",
@@ -893,7 +887,25 @@
       "url": "https://store.epicgames.com/fr/p/another-crabs-treasure-643c46",
       "notified_at": "2026-12-30T16:00:21.217066+00:00",
       "value": "29,99 €"
+    },
+    "bc46e442de0b4d2aaf317a947e1c0ce1": {
+      "title": "PAYDAY 3",
+      "url": "https://store.epicgames.com/fr/p/payday-3",
+      "notified_at": "2026-12-31T16:00:20.939857+00:00",
+      "value": "28,49 €"
+    },
+    "2de24b74a42c419bae04519cb2593b2e": {
+      "title": "PAYDAY 3",
+      "url": "https://store.epicgames.com/fr/p/payday-3",
+      "notified_at": "2026-12-31T16:00:20.939875+00:00",
+      "value": "28,49 €"
+    },
+    "mobile_mark-of-the-deep": {
+      "title": "Mark of the Deep",
+      "url": "https://store.epicgames.com/fr/p/mark-of-the-deep-ios-71e9d1",
+      "notified_at": "2026-12-31T16:02:29.713468+00:00",
+      "value": "19,50 €"
     }
   },
-  "updated_at": "2026-12-30T16:00:25.345719+00:00"
+  "updated_at": "2026-12-31T16:02:30.643046+00:00"
 }
